@@ -4,10 +4,6 @@ set -euo pipefail
 UrlCloudflaredGPG="https://pkg.cloudflare.com/cloudflare-main.gpg"
 UrlCloudflaredRepo="https://pkg.cloudflare.com/cloudflared"
 
-MsgCloudflareGPG="$CBB[INFO]$CBY - Adicionando chave GPG do Cloudflare...$Reset\n"
-MsgCloudflareRepo="$CBB[INFO]$CBY - Adicionando repositório do Cloudflare...$Reset\n"
-MsgCloudflareInstall="$CBB[INFO]$CBY - Instalando Cloudflared...$Reset\n"
-
 Underline="\033[4m"
 Reset="\033[0m"
 CBK="\033[1;30m"  #010101 Black
@@ -26,6 +22,10 @@ CBB="\033[1;94m"  #0000ff Bright Blue
 CBY="\033[1;93m"  #ffff00 Bright Yellow
 CBM="\033[1;95m"  #ff00ff Bright Magenta
 CBC="\033[1;96m"  #00ffff Bright Cyan
+
+MsgCloudflareGPG="$CBB[INFO]$CBY - Adicionando chave GPG do Cloudflare...$Reset\n"
+MsgCloudflareRepo="$CBB[INFO]$CBY - Adicionando repositório do Cloudflare...$Reset\n"
+MsgCloudflareInstall="$CBB[INFO]$CBY - Instalando Cloudflared...$Reset\n"
 
 # Chave GPG
 printf "$MsgCloudflareGPG"
