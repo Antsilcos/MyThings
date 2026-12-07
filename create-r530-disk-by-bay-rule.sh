@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-RuleFile="/etc/udev/rules.d/10-disk-by-bay.rules"
+RuleFile="/etc/udev/rules.d/99-zz-disk-by-bay.rules"
 
 Reset="\033[0m"
 CBB="\033[1;94m" #0000ff Bright Blue
@@ -14,49 +14,18 @@ MsgDone="$CBB[INFO]$CBY - Feito!\n\tConfira a presença dos discos em $CBG/dev/d
 
 printf "$MsgWritingRule"
 cat <<'EOF' >>"$RuleFile"
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:0:0" \
-, SYMLINK+="disk/by-bay/bay-00"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:1:0" \
-, SYMLINK+="disk/by-bay/bay-01"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:2:0" \
-, SYMLINK+="disk/by-bay/bay-02"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:3:0" \
-, SYMLINK+="disk/by-bay/bay-03"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:4:0" \
-, SYMLINK+="disk/by-bay/bay-04"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:5:0" \
-, SYMLINK+="disk/by-bay/bay-05"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:6:0" \
-, SYMLINK+="disk/by-bay/bay-06"
-
-SUBSYSTEM=="block" \
-, ENV{DEVTYPE}=="disk" \
-, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:7:0" \
-, SYMLINK+="disk/by-bay/bay-07"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:0:0", SYMLINK+="disk/by-bay/bay-00"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:1:0", SYMLINK+="disk/by-bay/bay-01"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:2:0", SYMLINK+="disk/by-bay/bay-02"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:3:0", SYMLINK+="disk/by-bay/bay-03"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:4:0", SYMLINK+="disk/by-bay/bay-04"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:5:0", SYMLINK+="disk/by-bay/bay-05"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:6:0", SYMLINK+="disk/by-bay/bay-06"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:7:0", SYMLINK+="disk/by-bay/bay-07"
 EOF
 
 printf "$MsgUdevReload"
-udevadm control --reload-rules
+udevadm control --reload
 udevadm trigger --subsystem-match=block
 udevadm settle
 
