@@ -10,7 +10,7 @@ CBG="\033[1;92m" #00ff00 Bright Green
 
 MsgWritingRule="$CBB[INFO]$CBY - Escrevendo regra em \"$RuleFile\"$Reset\n"
 MsgUdevReload="$CBB[INFO]$CBY - Recarregando udevadm$Reset\n"
-MsgDone="$CBB[INFO]$CBY - Feito!\n\tConfira a presença dos discos em $CBG\\dev\\disk\\by-bay\\bay-<BAY_NUMBER>$Reset\n"
+MsgDone="$CBB[INFO]$CBY - Feito!\n\tConfira a presença dos discos em $CBG/dev/disk/by-bay/bay-<BAY_NUMBER>$Reset\n"
 
 printf "$MsgWritingRule"
 cat <<'EOF' >>"$RuleFile"
