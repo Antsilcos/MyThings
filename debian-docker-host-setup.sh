@@ -17,14 +17,15 @@ set -euo pipefail
 
 # 1.01
 TimeZone="America/Sao_Paulo"
-RequiredPackages="build-essential dkms ca-certificates gnupg2 libxml2-utils linux-headers-$(uname -r) lsb-release nfs-common qemu-guest-agent git"
+RequiredPackages="acl build-essential dkms ca-certificates gnupg2 libxml2-utils linux-headers-$(uname -r) lsb-release nfs-common qemu-guest-agent git"
 DockerPackages="docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin containerd.io"
 NvidiaGpuPackages="libvulkan1"
 NvidiaCTPackages="nvidia-container-toolkit nvidia-container-toolkit-base libnvidia-container-tools libnvidia-container1"
 AmdGpuPackages="firmware-amd-graphics mesa-vulkan-drivers vulkan-tools"
 IntelGpuPackages="intel-media-va-driver mesa-vulkan-drivers vainfo"
 DockerWorkerUser="docker_worker"
-ContainersDataDir="/opt/containers-data"
+ContainersConfigDir="/opt/containers-config"
+ContainersDataDir="/srv/containers-data"
 DesktopMetaPackages=(
 	cinnamon gdm3 gnome-shell kde-plasma-desktop lightdm lxde mate-desktop sddm task-cinnamon-desktop task-gnome-desktop
 	task-kde-desktop task-lxde-desktop task-mate-desktop task-xfce-desktop wayland xfce4 xorg xserver-xorg
@@ -116,8 +117,10 @@ MsgDockerRepo="$CBB[INFO]$CBY - Adicionando repositório do Docker...$Reset\n"
 MsgDockerInstall="$CBB[INFO]$CBY - Instalando pacotes do Docker:\n\t$CBW$DockerPackages$Reset\n"
 MsgDockerUser="$CBB[INFO]$CBY - Criando usuário \"worker\" para rodar serviços referentes ao docker...$Reset\n"
 MsgDockerUseradded="$CBB[INFO]$CBY - Usuário $CBM$DockerWorkerUser$CBY criado$Reset\n"
-MsgContainersDir="$CBB[INFO]$CBY - Criando diretório para centralizar os bind mounts dos containers$Reset\n"
-MsgContainersDirAdded="$CBB[INFO]$CBY - Diretório $CBM$ContainersDataDir$CBY criado$Reset\n"
+MsgContainersConfigDir="$CBB[INFO]$CBY - Criando diretório para armazenar compose.yaml e .env dos containers$Reset\n"
+MsgContainersConfigDirAdded="$CBB[INFO]$CBY - Diretório $CBM$ContainersConfigDir$CBY criado$Reset\n"
+MsgContainersDataDir="$CBB[INFO]$CBY - Criando diretório para armazenar os bind mounts dos containers$Reset\n"
+MsgContainersDataDirAdded="$CBB[INFO]$CBY - Diretório $CBM$ContainersDataDir$CBY criado$Reset\n"
 MsgDockerEnable="$CBB[INFO]$CBY - Habilitando e iniciando serviço do Docker...$Reset\n"
 MsgNvidiaDeps="$CBB[INFO]$CBY - Instalando dependências dos drivers Nvidia...$Reset\n"
 MsgNvidiaFetchingVersions="$CBB[INFO]$CBY - Obtendo versões disponíveis dos drivers...$Reset\n"
@@ -248,13 +251,17 @@ InstallDocker() {
 ConfigureDockerWorker() {
 	# Criando usuário sem login, sem home e sem shell interativo, apenas para rodar os serviços que iniciarão os containers
 	printf "$MsgDockerUser"
-	useradd -M -N -G docker -s /usr/sbin/nologin "$DockerWorkerUser"
+	useradd -M -N -r -G docker -s /usr/sbin/nologin "$DockerWorkerUser"
 	printf "$MsgDockerUseradded"
 
 	# Pasta para realizar os bind mounts dos containers
-	printf "$MsgContainersDir"
-	install -d -o root -g docker -m 2770 "$ContainersDataDir"
-	printf "$MsgContainersDirAdded"
+	printf "$MsgContainersConfigDir"
+	install -d -o root -g root -m 0755 "$ContainersConfigDir"
+	printf "$MsgContainersConfigDirAdded"
+
+	printf "$MsgContainersDataDir"
+	install -d -o root -g root -m 0755 "$ContainersDataDir"
+	printf "$MsgContainersDataDirAdded"
 }
 
 # 02.08
