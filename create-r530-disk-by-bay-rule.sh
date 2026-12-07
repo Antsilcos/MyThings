@@ -1,0 +1,63 @@
+#!/bin/bash
+set -euo pipefail
+
+RuleFile="/etc/udev/rules.d/10-disk-by-bay.rules"
+
+Reset="\033[0m"
+CBB="\033[1;94m" #0000ff Bright Blue
+CBY="\033[1;93m" #ffff00 Bright Yellow
+CBG="\033[1;92m" #00ff00 Bright Green
+
+MsgWritingRule="$CBB[INFO]$CBY - Escrevendo regra em \"$RuleFile\"$Reset\n"
+MsgUdevReload="$CBB[INFO]$CBY - Recarregando udevadm$Reset\n"
+MsgDone="$CBB[INFO]$CBY - Feito!\n\tConfira a presença dos discos em $CBG\\dev\\disk\\by-bay\\bay-<BAY_NUMBER>$Reset\n"
+
+printf "$MsgWritingRule"
+cat <<'EOF' >>"$RuleFile"
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:0:0" \
+, SYMLINK+="disk/by-bay/bay-00"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:1:0" \
+, SYMLINK+="disk/by-bay/bay-01"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:2:0" \
+, SYMLINK+="disk/by-bay/bay-02"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:3:0" \
+, SYMLINK+="disk/by-bay/bay-03"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:4:0" \
+, SYMLINK+="disk/by-bay/bay-04"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:5:0" \
+, SYMLINK+="disk/by-bay/bay-05"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:6:0" \
+, SYMLINK+="disk/by-bay/bay-06"
+
+SUBSYSTEM=="block" \
+, ENV{DEVTYPE}=="disk" \
+, ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:7:0" \
+, SYMLINK+="disk/by-bay/bay-07"
+EOF
+
+printf "$MsgUdevReload"
+udevadm control --reload-rules
+udevadm trigger --subsystem-match=block
+udevadm settle
+
+printf "$MsgDone"
