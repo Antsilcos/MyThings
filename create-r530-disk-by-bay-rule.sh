@@ -22,6 +22,15 @@ ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="p
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:5:0", SYMLINK+="disk/by-bay/bay-05"
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:6:0", SYMLINK+="disk/by-bay/bay-06"
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:7:0", SYMLINK+="disk/by-bay/bay-07"
+
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:0:0", SYMLINK+="disk/by-bay/bay-00-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:1:0", SYMLINK+="disk/by-bay/bay-01-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:2:0", SYMLINK+="disk/by-bay/bay-02-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:3:0", SYMLINK+="disk/by-bay/bay-03-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:4:0", SYMLINK+="disk/by-bay/bay-04-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:5:0", SYMLINK+="disk/by-bay/bay-05-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:6:0", SYMLINK+="disk/by-bay/bay-06-part%n"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:7:0", SYMLINK+="disk/by-bay/bay-07-part%n"
 EOF
 
 printf "$MsgUdevReload"
