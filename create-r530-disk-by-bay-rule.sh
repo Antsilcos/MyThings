@@ -13,7 +13,7 @@ MsgUdevReload="$CBB[INFO]$CBY - Recarregando udevadm$Reset\n"
 MsgDone="$CBB[INFO]$CBY - Feito!\n\tConfira a presença dos discos em $CBG/dev/disk/by-bay/bay-<BAY_NUMBER>$Reset\n"
 
 printf "$MsgWritingRule"
-cat <<'EOF' >>"$RuleFile"
+cat <<'EOF' >"$RuleFile"
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:0:0", SYMLINK+="disk/by-bay/bay-00"
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:1:0", SYMLINK+="disk/by-bay/bay-01"
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PATH}=="pci-0000:01:00.0-scsi-0:0:2:0", SYMLINK+="disk/by-bay/bay-02"
