@@ -23,7 +23,6 @@ NvidiaGpuPackages="libvulkan1"
 NvidiaCTPackages="nvidia-container-toolkit nvidia-container-toolkit-base libnvidia-container-tools libnvidia-container1"
 AmdGpuPackages="firmware-amd-graphics mesa-vulkan-drivers vulkan-tools"
 IntelGpuPackages="intel-media-va-driver mesa-vulkan-drivers vainfo"
-DockerWorkerUser="docker_worker"
 ContainersConfigDir="/opt/containers-config"
 ContainersDataDir="/srv/containers-data"
 DesktopMetaPackages=(
@@ -115,8 +114,6 @@ MsgEnablingSSHPass="$CM[WARNING]$CBY - Nenhuma chave foi criada para o SSH. Ativ
 MsgDockerGPG="$CBB[INFO]$CBY - Adicionando chave GPG do Docker...$Reset\n"
 MsgDockerRepo="$CBB[INFO]$CBY - Adicionando repositório do Docker...$Reset\n"
 MsgDockerInstall="$CBB[INFO]$CBY - Instalando pacotes do Docker:\n\t$CBW$DockerPackages$Reset\n"
-MsgDockerUser="$CBB[INFO]$CBY - Criando usuário \"worker\" para rodar serviços referentes ao docker...$Reset\n"
-MsgDockerUseradded="$CBB[INFO]$CBY - Usuário $CBM$DockerWorkerUser$CBY criado$Reset\n"
 MsgContainersConfigDir="$CBB[INFO]$CBY - Criando diretório para armazenar compose.yaml e .env dos containers$Reset\n"
 MsgContainersConfigDirAdded="$CBB[INFO]$CBY - Diretório $CBM$ContainersConfigDir$CBY criado$Reset\n"
 MsgContainersDataDir="$CBB[INFO]$CBY - Criando diretório para armazenar os bind mounts dos containers$Reset\n"
@@ -249,11 +246,6 @@ InstallDocker() {
 
 # 02.07
 ConfigureDockerWorker() {
-	# Criando usuário sem login, sem home e sem shell interativo, apenas para rodar os serviços que iniciarão os containers
-	printf "$MsgDockerUser"
-	useradd -M -N -r -G docker -s /usr/sbin/nologin "$DockerWorkerUser"
-	printf "$MsgDockerUseradded"
-
 	# Pasta para realizar os bind mounts dos containers
 	printf "$MsgContainersConfigDir"
 	install -d -o root -g root -m 0755 "$ContainersConfigDir"
