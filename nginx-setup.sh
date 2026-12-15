@@ -38,8 +38,6 @@ RequiredPackages="curl gnupg2 ca-certificates lsb-release debian-archive-keyring
 UrlNginxGPG="https://nginx.org/keys/nginx_signing.key"
 UrlNginxStableRepo="https://nginx.org/packages/debian"
 UrlNginxMainlineRepo="https://nginx.org/packages/mainline/debian"
-UrlCloudflaredGPG="https://pkg.cloudflare.com/cloudflare-main.gpg"
-UrlCloudflaredRepo="https://pkg.cloudflare.com/cloudflared"
 
 # 01.03
 Underline="\033[4m"
@@ -88,7 +86,6 @@ WtTitle="Instalação do Nginx"
 WtWelcomeText="\n⚠️  ATENÇÃO ⚠️\n\
 Estre script irá realizar uma série de modificações ao sistema, dentre elas:\n\
   O Nginx será instalado e iniciado no boot\n\
-  O keepalived poderá ser instalado e configurado\n\
 Assim que você pressionar ENTER, o script iniciará.\n"
 
 # 01.05
@@ -146,10 +143,18 @@ InstallNginx() {
 InstallCertBot() {
 	printf "$MsgSnapInstall"
 	apt-get update >/dev/null && apt-get install -y snapd
+	sleep 5
 
 	printf "$MsgCertbotInstall"
 	snap install --classic certbot
 	ln -s /snap/bin/certbot /usr/local/bin/certbot
+
+	cat >/etc/apt/preferences.d/block-certbot <<'EOF'
+Package: certbot python3-certbot*
+Pin: version *
+Pin-Priority: -1
+
+EOF
 }
 
 #==================================================================================================
